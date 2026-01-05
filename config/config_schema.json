@@ -1,0 +1,201 @@
+{
+  "type": "object",
+  "required": [
+    "io",
+    "parameters",
+    "net_parameters",
+    "train_parameters",
+    "early_stop_net_parameters"
+  ],
+  "properties": {
+    "io": {
+      "type": "object",
+      "required": [
+        "use_auto_optimizer",
+        "tesorboard_exp_folder",
+        "time_frame",
+        "D1",
+        "H1",
+        "M15"
+      ],
+      "properties": {
+        "use_auto_optimizer": { "type": "boolean" },
+        "tesorboard_exp_folder": { "type": "string" },
+        "time_frame": { "type": "string", "enum": ["D1", "H1", "M15"] },
+        "D1": {
+          "type": "object",
+          "required": [
+            "non_processed_dataset",
+            "training_file",
+            "validation_file",
+            "test_file",
+            "out_folder",
+            "cutom_dataset_debug"
+          ],
+          "properties": {
+            "non_processed_dataset": { "type": "string" },
+            "training_file": { "type": "string" },
+            "validation_file": { "type": "string" },
+            "test_file": { "type": "string" },
+            "out_folder": { "type": "string" },
+            "cutom_dataset_debug": { "type": "boolean" }
+          }
+        },
+        "H1": {
+          "type": "object",
+          "required": [
+            "non_processed_dataset",
+            "training_file",
+            "validation_file",
+            "test_file",
+            "out_folder",
+            "cutom_dataset_debug"
+          ],
+          "properties": {
+            "non_processed_dataset": { "type": "string" },
+            "training_file": { "type": "string" },
+            "validation_file": { "type": "string" },
+            "test_file": { "type": "string" },
+            "out_folder": { "type": "string" },
+            "cutom_dataset_debug": { "type": "boolean" }
+          }
+        },
+        "M15": {
+          "type": "object",
+          "required": [
+            "non_processed_dataset",
+            "training_file",
+            "validation_file",
+            "test_file",
+            "out_folder",
+            "cutom_dataset_debug"
+          ],
+          "properties": {
+            "non_processed_dataset": { "type": "string" },
+            "training_file": { "type": "string" },
+            "validation_file": { "type": "string" },
+            "test_file": { "type": "string" },
+            "out_folder": { "type": "string" },
+            "cutom_dataset_debug": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "required": ["train", "test", "show_preview"],
+      "properties": {
+        "train": { "type": "boolean" },
+        "test": { "type": "boolean" },
+        "show_preview": { "type": "boolean" }
+      }
+    },
+    "net_parameters": {
+      "type": "object",
+      "required": [
+        "batch_size",
+        "window_size",
+        "epochs",
+        "hidden_size",
+        "num_layers",
+        "cell_type"
+      ],
+      "properties": {
+        "batch_size": {
+          "type": "object",
+          "required": ["value", "optimize", "start", "end", "step"],
+          "properties": {
+            "value": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "optimize": { "type": "boolean" },
+            "start": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "end": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "step": { "type": "number", "minimum": 1, "maximum": 1024 }
+          }
+        },
+        "window_size": {
+          "type": "object",
+          "required": ["value", "optimize", "start", "end", "step"],
+          "properties": {
+            "value": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "optimize": { "type": "boolean" },
+            "start": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "end": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "step": { "type": "number", "minimum": 1, "maximum": 1024 }
+          }
+        },
+        "epochs": {
+          "type": "object",
+          "required": ["value", "optimize", "start", "end", "step"],
+          "properties": {
+            "value": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "optimize": { "type": "boolean" },
+            "start": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "end": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "step": { "type": "number", "minimum": 1, "maximum": 1024 }
+          }
+        },
+        "hidden_size": {
+          "type": "object",
+          "required": ["value", "optimize", "start", "end", "step"],
+          "properties": {
+            "value": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "optimize": { "type": "boolean" },
+            "start": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "end": { "type": "number", "minimum": 1, "maximum": 1024 },
+            "step": { "type": "number", "minimum": 1, "maximum": 1024 }
+          }
+        },
+        "num_layers": {
+          "type": "object",
+          "required": ["value", "optimize", "start", "end", "step"],
+          "properties": {
+            "value": { "type": "number", "minimum": 1, "maximum": 5 },
+            "optimize": { "type": "boolean" },
+            "start": { "type": "number", "minimum": 1, "maximum": 5 },
+            "end": { "type": "number", "minimum": 1, "maximum": 5 },
+            "step": { "type": "number", "minimum": 1, "maximum": 1 }
+          }
+        },
+        "cell_type": {
+          "type": "object",
+          "required": ["value", "optimize", "start", "end", "step"],
+          "properties": {
+            "value": { "type": "number", "minimum": 1, "maximum": 3 },
+            "optimize": { "type": "boolean" },
+            "start": { "type": "number", "minimum": 1, "maximum": 3 },
+            "end": { "type": "number", "minimum": 1, "maximum": 3 },
+            "step": { "type": "number", "minimum": 1, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "train_parameters": {
+      "type": "object",
+      "required": ["step_monitor", "loss_target", "reload_last_model"],
+      "properties": {
+        "step_monitor": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "loss_target": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "reload_last_model": { "type": "boolean" }
+      }
+    },
+    "early_stop_net_parameters": {
+      "type": "object",
+      "required": [
+        "loss_evaluation_epochs",
+        "start_epoch",
+        "patience",
+        "improvement_rate"
+      ],
+      "properties": {
+        "loss_evaluation_epochs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "start_epoch": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "patience": { "type": "number", "minimum": 1, "maximum": 10000 },
+        "improvement_rate": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}
